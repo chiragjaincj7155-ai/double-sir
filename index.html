@@ -28,12 +28,12 @@ body{
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Slim Scoreboard (Single-line Mindi badges) */
+/* Slim Scoreboard (Single-line Mindi badges, wider col so all 4 fit cleanly) */
 #score{
   background:linear-gradient(180deg,#141d2bee,#0a0f18f5);
   border:1.5px solid #c99a36aa;
   border-radius:14px;padding:5px 8px;
-  display:grid;grid-template-columns:46px 1fr 30px 92px 34px;gap:2px 4px;
+  display:grid;grid-template-columns:46px 1fr 28px 118px 34px;gap:2px 4px;
   align-items:center;font-weight:700;text-align:center;
   box-shadow:0 8px 20px #000b,inset 0 1px 0 #ffffff1f;
 }
@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer}
   display:inline-flex;align-items:center;justify-content:center;
   background:linear-gradient(145deg,#fff,#f3e5c2);
   border:1px solid var(--gold);border-radius:5px;
-  padding:0 3px;font-size:10px;font-weight:900;line-height:1.25;white-space:nowrap;
+  padding:0 3px;font-size:9.5px;font-weight:900;line-height:1.25;white-space:nowrap;
 }
 .mbadge.red{color:var(--red)}
 .mbadge.blk{color:var(--ink)}
@@ -191,6 +191,41 @@ button{font:inherit;cursor:pointer}
 #p2 .tag{bottom:auto;top:-15px}
 #p1 .tag{left:30%}#p3 .tag{left:70%}
 
+/* Revealed Remaining Cards on 4 Sides (when game over) */
+.rev-side{
+  position:absolute;z-index:12;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;
+  max-width:168px;pointer-events:none;
+}
+#rs0{bottom:64px;left:50%;transform:translateX(-50%);max-width:250px}
+#rs2{top:64px;left:50%;transform:translateX(-50%);max-width:250px}
+#rs1{left:8px;top:64%;transform:translateY(-50%);max-width:110px}
+#rs3{right:8px;top:64%;transform:translateY(-50%);max-width:110px}
+.rev-mini{
+  background:#fff;color:var(--ink);border:1px solid #c99a36aa;border-radius:4px;
+  padding:1px 4px;font-size:10px;font-weight:900;line-height:1.2;
+  box-shadow:0 2px 5px #000a;
+}
+.rev-mini.red{color:var(--red)}
+
+/* Compact Winner Popup INSIDE center of table */
+#winModal{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:25;display:none;width:196px;
+  background:linear-gradient(180deg,#141d2bf2,#0a0f18fa);
+  border:2px solid var(--gold);border-radius:16px;padding:10px 10px 9px;
+  text-align:center;box-shadow:0 12px 30px #000e,0 0 20px #f6c45344;
+  flex-direction:column;gap:5px;
+}
+#winCard h2{color:var(--gold);font-size:14.5px;line-height:1.25}
+#winSub{font-size:10.5px;color:#e8dfc5;font-weight:700;line-height:1.3}
+#winVoteNote{font-size:9.5px;color:var(--gold);min-height:0}
+#winBtns{display:flex;gap:5px;margin-top:2px}
+#winBtns button{
+  flex:1;padding:6px 4px;border-radius:9px;font-weight:800;font-size:11px;
+  border:1.5px solid var(--gold2);background:#1f2a3d;color:#fff;
+}
+#winBtns button.voted{background:linear-gradient(180deg,#ffe08a,#d99e26);color:var(--ink);border-color:#fff}
+
 /* Dealing Animation */
 .deal-card{
   position:absolute;left:50%;top:50%;width:42px;height:60px;margin:-30px 0 0 -21px;
@@ -231,7 +266,7 @@ button{font:inherit;cursor:pointer}
 }
 #cut b{display:block;font-size:32px;line-height:1}
 
-/* Hand Fan (No status line below table) */
+/* Hand Fan */
 #hand{position:relative;height:152px;overflow:visible;margin:0 2px;touch-action:none}
 #hand .card{
   position:absolute;width:60px;height:104px;align-items:flex-start;justify-content:flex-start;
@@ -244,38 +279,6 @@ button{font:inherit;cursor:pointer}
   box-shadow:0 0 18px #f6c453aa,0 10px 18px #000c;z-index:40!important;
 }
 #hand .card:disabled{filter:brightness(.55) saturate(.7);cursor:default}
-
-/* Winner Popup + Revealed 4 Hands */
-#winModal{
-  position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;
-  background:#000000c4;backdrop-filter:blur(4px);padding:12px;
-}
-#winCard{
-  width:100%;max-width:410px;max-height:92vh;overflow:auto;
-  background:linear-gradient(180deg,#1a2434,#0d131d);
-  border:2px solid var(--gold);border-radius:20px;padding:16px 14px;text-align:center;
-  box-shadow:0 20px 50px #000e;display:flex;flex-direction:column;gap:10px;
-}
-#winCard h2{color:var(--gold);font-size:20px}
-#winSub{font-size:13px;color:#e8dfc5;font-weight:700}
-#revealGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
-.rev-box{
-  background:#ffffff0d;border:1px solid #c99a3655;border-radius:10px;padding:6px;
-}
-.rev-box b{display:block;font-size:11.5px;color:var(--gold);margin-bottom:4px}
-.rev-cards{display:flex;flex-wrap:wrap;gap:3px}
-.mini-c{
-  background:#fff;color:var(--ink);border-radius:4px;padding:1px 4px;
-  font-size:11px;font-weight:800;line-height:1.25;
-}
-.mini-c.red{color:var(--red)}
-#winBtns{display:flex;gap:8px;margin-top:4px}
-#winBtns button{
-  flex:1;padding:11px;border-radius:12px;font-weight:800;font-size:14px;
-  border:1.5px solid var(--gold2);background:#1f2a3d;color:#fff;
-}
-#winBtns button.voted{background:linear-gradient(180deg,#ffe08a,#d99e26);color:var(--ink);border-color:#fff}
-#winVoteNote{font-size:11.5px;color:var(--gold);min-height:15px}
 
 /* Screens */
 .screen{position:fixed;inset:0;z-index:50;overflow:auto;display:none;background:radial-gradient(ellipse at 50% 0%,#1f2e42 0%,#090d14 75%)}
@@ -326,27 +329,27 @@ button{font:inherit;cursor:pointer}
   <div id="table">
     <div class="seat" id="s0"></div><div class="seat" id="s1"></div>
     <div class="seat" id="s2"></div><div class="seat" id="s3"></div>
+    <div class="rev-side" id="rs0"></div><div class="rev-side" id="rs1"></div>
+    <div class="rev-side" id="rs2"></div><div class="rev-side" id="rs3"></div>
     <div class="slot" id="p0"></div><div class="slot" id="p1"></div>
     <div class="slot" id="p2"></div><div class="slot" id="p3"></div>
     <div id="stack"></div>
     <div id="pile"></div>
     <div id="cut"></div>
-  </div>
-  <div id="hand"></div>
-</div>
-
-<!-- Winner Popup with Revealed 4 Hands -->
-<div id="winModal">
-  <div id="winCard">
-    <h2 id="winTitle"></h2>
-    <div id="winSub"></div>
-    <div id="revealGrid"></div>
-    <div id="winVoteNote"></div>
-    <div id="winBtns">
-      <button id="winMenu">मेनू</button>
-      <button id="winNext">अगला खेल ▶</button>
+    <!-- Compact Winner Popup inside table center -->
+    <div id="winModal">
+      <div id="winCard">
+        <h2 id="winTitle"></h2>
+        <div id="winSub"></div>
+        <div id="winVoteNote"></div>
+        <div id="winBtns">
+          <button id="winMenu">मेनू</button>
+          <button id="winNext">अगला ▶</button>
+        </div>
+      </div>
     </div>
   </div>
+  <div id="hand"></div>
 </div>
 
 <!-- Host Approval Popup -->
@@ -400,7 +403,7 @@ button{font:inherit;cursor:pointer}
     <li>4 खिलाड़ी, आमने-सामने वाले साथी हैं। पत्ते 5, 4, 4 करके बंटते हैं।</li>
     <li>कार्ड को ऊपर स्वाइप करें या 2 बार टैप करके चलें।</li>
     <li>ढेर में अगर कोई मिंडी (10) है तो ढेर के ऊपर ही उसका रंग दिखता है।</li>
-    <li><b>जल्दी जीत (Early Declare):</b> 3 मिंडी + 1 सामने (3-1), या 7 सर + 2 मिंडी (जब सामने कोट की संभावना न हो) — तय होते ही गेम रुककर विजेता पॉपअप और चारों के पत्ते खुल जाते हैं।</li>
+    <li><b>तुरंत जीत:</b> 4 मिंडी (4-0) पर कोट, 3-1 मिंडी पर जीत, या 7+ सर + 2 मिंडी (जब सामने कोट की संभावना न हो) — तय होते ही गेम रुककर बीच में छोटा विजेता पॉपअप और चारों तरफ़ बचे हुए पत्ते खुल जाते हैं।</li>
     <li><b>मेनू / अगला खेल (Private Table):</b> यह टॉगल स्विच है। गलती से दब जाए तो दोबारा दबाकर हटा सकते हैं। सभी 4 खिलाड़ियों के दबाने पर ही एक्शन होगा।</li>
   </ul>
   <button class="big gold" data-go="home">समझ गया</button>
@@ -555,6 +558,7 @@ function choose(p){
 }
 
 function play(p,c){
+  if(S.over) return;
   const h=S.hands[p];
   h.splice(h.findIndex(x=>x.s===c.s&&x.r===c.r),1);
   if(S.trick.length && c.s!==S.trick[0].c.s && S.trump===null){
@@ -577,16 +581,19 @@ function take(t){
   return got;
 }
 
-// Early Win Detection (respecting Kot possibility)
+// Early Win Detection (now includes 4-0 Kot stop!)
 function checkEarlyWin(){
   const a=S.tens[0].length, b=S.tens[1].length;
   const s0=S.sirs[0], s1=S.sirs[1];
-  // 3-1 mindi: opponent already got 1, so Kot is impossible -> 3 mindi team wins immediately
+  // 4-0 mindi: Kot already secured -> STOP IMMEDIATELY
+  if(a===4 && b===0) return {team:0, reason:'4 मिंडी (कोट!)'};
+  if(b===4 && a===0) return {team:1, reason:'4 मिंडी (कोट!)'};
+  // 3-1 mindi: opponent already got 1, so Kot impossible -> 3 mindi wins immediately
   if(a>=3 && b>=1) return {team:0, reason:'3 मिंडी जीत (3-1)'};
   if(b>=3 && a>=1) return {team:1, reason:'3 मिंडी जीत (3-1)'};
-  // 7+ sir and 2 mindi, when opponent has >=1 mindi (no Kot possible) or already >=2 mindi
-  if(s0>=7 && a>=2 && b>=1) return {team:0, reason:'7+ सर और 2 मिंडी जीत'};
-  if(s1>=7 && b>=2 && a>=1) return {team:1, reason:'7+ सर और 2 मिंडी जीत'};
+  // 7+ sir and 2 mindi, when opponent has >=1 mindi (no Kot possible)
+  if(s0>=7 && a>=2 && b>=1) return {team:0, reason:'7+ सर और 2 मिंडी'};
+  if(s1>=7 && b>=2 && a>=1) return {team:1, reason:'7+ सर और 2 मिंडी'};
   return null;
 }
 
@@ -626,7 +633,7 @@ function finishTrick(){
   } else if(S.done===13){
     const [a,b]=[S.tens[0].length,S.tens[1].length];
     if(a===b && S.sirs[0]===S.sirs[1]){
-      S.over=true; S.turn=null; S.winTeam=-1; S.winReason='मुकाबला बराबर! दहले '+a+'-'+b+', सर '+S.sirs[0]+'-'+S.sirs[1];
+      S.over=true; S.turn=null; S.winTeam=-1; S.winReason='बराबर! दहले '+a+'-'+b+', सर '+S.sirs[0]+'-'+S.sirs[1];
       sfx.win();
     } else {
       const win=a!==b?(a>b?0:1):(S.sirs[0]>S.sirs[1]?0:1);
@@ -700,8 +707,8 @@ function renderVotesUI(){
     $('menuVotes').textContent=mKeys.length?mKeys.length+'/'+humanCount+' '+namesOf(mKeys).join(', '):'';
     $('nextVotes').textContent=nKeys.length?nKeys.length+'/'+humanCount+' '+namesOf(nKeys).join(', '):'';
     $('winVoteNote').textContent=
-      (mKeys.length?'मेनू: '+mKeys.length+'/'+humanCount+' ('+namesOf(mKeys).join(', ')+') ':'')+
-      (nKeys.length?'अगला: '+nKeys.length+'/'+humanCount+' ('+namesOf(nKeys).join(', ')+')':'');
+      (mKeys.length?'मेनू: '+mKeys.length+'/'+humanCount+' ':'')+
+      (nKeys.length?'अगला: '+nKeys.length+'/'+humanCount:'');
   } else {
     $('menuVotes').textContent='';
     $('nextVotes').textContent='';
@@ -710,21 +717,24 @@ function renderVotesUI(){
 }
 
 function renderWinModal(){
-  if(!S.over || screen){$('winModal').style.display='none';return;}
+  // Show compact popup in center of table + reveal remaining cards on 4 sides
+  for(let at=0;at<4;at++) $('rs'+at).innerHTML='';
+  if(!S.over || screen){
+    $('winModal').style.display='none';
+    return;
+  }
   $('winModal').style.display='flex';
-  if(S.winTeam===-1) $('winTitle').textContent='🤝 मुकाबला बराबर!';
+  if(S.winTeam===-1) $('winTitle').textContent='🤝 बराबर!';
   else $('winTitle').textContent='🎉 '+S.names[S.winTeam]+' + '+S.names[S.winTeam+2]+' जीते!';
   $('winSub').textContent=S.winReason;
 
-  const g=$('revealGrid'); g.innerHTML='';
+  // Reveal remaining cards on each player's own side (if any cards left)
   for(let p=0;p<4;p++){
-    const box=document.createElement('div');
-    box.className='rev-box';
+    const at=(p-view()+4)%4;
     const cards=(S.hands[p]||[]).slice().sort(bySuit);
-    box.innerHTML='<b>'+esc(S.names[p])+' ('+cards.length+')</b><div class="rev-cards">'+
-      (cards.length?cards.map(c=>'<span class="mini-c '+(c.s%2?'red':'')+'">'+(RANK[c.r]||c.r)+SUITS[c.s]+'</span>').join(''):'<span style="opacity:.6;font-size:10px">—</span>')+
-      '</div>';
-    g.append(box);
+    if(cards.length){
+      $('rs'+at).innerHTML=cards.map(c=>'<span class="rev-mini '+(c.s%2?'red':'')+'">'+(RANK[c.r]||c.r)+SUITS[c.s]+'</span>').join('');
+    }
   }
 }
 
@@ -741,12 +751,14 @@ function render(){
     const seat=$('s'+at);
     seat.className='seat'+(S.turn===p?' turn':'');
     seat.innerHTML='<div class="ava"></div><div><b>'+esc(S.names[p])+'</b><small>'+(S.dealer===p?'Ⓓ':'')+(S.prev===p?' ★':'')+(away(p)?' 📵':'')+'</small>'+
-      (at||(net?net.seat<0:!humans().length)?'<div class="backs">'+'<span></span>'.repeat(Math.min(shown(p),7))+'</div>':'')+'</div>'+
+      (!S.over&&(at||(net?net.seat<0:!humans().length))?'<div class="backs">'+'<span></span>'.repeat(Math.min(shown(p),7))+'</div>':'')+'</div>'+
       (S.cutter===p?'<span class="badge" style="color:'+(S.trump%2?'#c8102e':'#14213d')+'">'+SUITS[S.trump]+'</span>':'');
     paint(seat.querySelector('.ava'),photoOf(p),S.bots[p]?BOTFACE[p]:'🙂');
   }
+
+  // Hide center trick cards when winner popup is showing so center area stays clean
   const old=!S.trick.length&&S.last;
-  const onTable=old?S.last.t:S.trick;
+  const onTable=S.over?[]:(old?S.last.t:S.trick);
   for(let p=0;p<4;p++){
     const at=(p-view()+4)%4, slot=$('p'+at);
     const i=onTable.findIndex(x=>x.p===p), t=onTable[i];
@@ -756,16 +768,16 @@ function render(){
       if(t){const el=cardEl(t.c),tag=document.createElement('span');tag.className='tag';tag.textContent=S.names[p];slot.append(el,tag);}
     }
     slot.style.zIndex=i+2;
-    slot.classList.toggle('win',!!(old&&S.last.w===p));
+    slot.classList.toggle('win',!!(old&&!S.over&&S.last.w===p));
     slot.classList.toggle('mindi',!!(t&&t.c.r===10));
   }
 
   // Pile with Mindi (10) indicator inside the pile
   const heap=S.pile.length, under=Math.max(0,heap-(old?1:0));
-  $('stack').innerHTML=Array.from({length:under},(_,i)=>'<span style="transform:rotate('+((i*47)%70-35)+'deg)"></span>').join('');
+  $('stack').innerHTML=S.over?'':Array.from({length:under},(_,i)=>'<span style="transform:rotate('+((i*47)%70-35)+'deg)"></span>').join('');
   const pileTens=[];
   S.pile.forEach(tr=>tr.forEach(c=>{if(c.r===10)pileTens.push(c.s);}));
-  if(heap){
+  if(heap && !S.over){
     $('pile').style.display='flex';
     $('pile').innerHTML='<span>'+heap+' सर</span>'+
       (pileTens.length?'<div class="pmindis">'+pileTens.map(s=>'<span class="pmb '+(s%2?'red':'blk')+'">10'+SUITS[s]+'</span>').join('')+'</div>':'');
@@ -784,7 +796,7 @@ function render(){
   const hidden=net?net.seat<0:!humans().length;
   const mine=!S.over&&S.deal==null&&S.turn===me&&!hidden&&!S.bots[me];
   const ok=mine?legal(me):[];
-  const cards=hidden?[]:S.hands[me].slice(0,shown(me)).sort(bySuit);
+  const cards=hidden||S.over?[]:S.hands[me].slice(0,shown(me)).sort(bySuit);
   const box=$('hand'), n=cards.length, mid=(n-1)/2;
   const cw=60, usable=Math.max(240,box.clientWidth-12-cw);
   const gap=n>1?Math.min(34,usable/(n-1)):0;
@@ -1005,7 +1017,6 @@ async function enter(code,name,create){
     });
   }
 
-  // Listen to unanimous toggle votes for Menu & Next Game
   ref.child('votes').on('value',snap=>{
     if(net!==here) return;
     const v=snap.val()||{};
