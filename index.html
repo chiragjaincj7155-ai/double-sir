@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>डबल सर — Royal Edition</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --felt:#0c5c49;--felt2:#052920;--gold:#f6c453;--gold2:#c99a36;--gold3:#7d5813;
@@ -788,12 +793,10 @@ async function enter(code,name,create){
   if(!meta){$('joinmsg').textContent='यह टेबल नहीं मिली';return;}
   const isHost=meta.host===myId;
 
-  // Check if already seated in this session
   const curPlayers=(await ref.child('players').once('value')).val()||{};
   const alreadySeated=Object.keys(curPlayers).find(k=>curPlayers[k].id===myId);
 
   if(!isHost && !alreadySeated){
-    // Request host approval
     $('joinmsg').textContent='Host की मंजूरी का इंतज़ार है…';
     const reqRef=ref.child('requests/'+myId);
     await reqRef.set({id:myId,name,photo:myPhoto,status:'pending',at:Date.now()});
@@ -1056,6 +1059,12 @@ newGame(3,false,[...NAMES],[false,true,true,true]);
 show('home');
 const invited=new URLSearchParams(location.search).get('room');
 if(invited) openJoin(invited);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
