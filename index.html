@@ -581,17 +581,14 @@ function take(t){
   return got;
 }
 
-// Early Win Detection (now includes 4-0 Kot stop!)
+// Early Win Detection (includes 4-0 Kot stop!)
 function checkEarlyWin(){
   const a=S.tens[0].length, b=S.tens[1].length;
   const s0=S.sirs[0], s1=S.sirs[1];
-  // 4-0 mindi: Kot already secured -> STOP IMMEDIATELY
   if(a===4 && b===0) return {team:0, reason:'4 मिंडी (कोट!)'};
   if(b===4 && a===0) return {team:1, reason:'4 मिंडी (कोट!)'};
-  // 3-1 mindi: opponent already got 1, so Kot impossible -> 3 mindi wins immediately
   if(a>=3 && b>=1) return {team:0, reason:'3 मिंडी जीत (3-1)'};
   if(b>=3 && a>=1) return {team:1, reason:'3 मिंडी जीत (3-1)'};
-  // 7+ sir and 2 mindi, when opponent has >=1 mindi (no Kot possible)
   if(s0>=7 && a>=2 && b>=1) return {team:0, reason:'7+ सर और 2 मिंडी'};
   if(s1>=7 && b>=2 && a>=1) return {team:1, reason:'7+ सर और 2 मिंडी'};
   return null;
@@ -717,7 +714,6 @@ function renderVotesUI(){
 }
 
 function renderWinModal(){
-  // Show compact popup in center of table + reveal remaining cards on 4 sides
   for(let at=0;at<4;at++) $('rs'+at).innerHTML='';
   if(!S.over || screen){
     $('winModal').style.display='none';
@@ -728,7 +724,6 @@ function renderWinModal(){
   else $('winTitle').textContent='🎉 '+S.names[S.winTeam]+' + '+S.names[S.winTeam+2]+' जीते!';
   $('winSub').textContent=S.winReason;
 
-  // Reveal remaining cards on each player's own side (if any cards left)
   for(let p=0;p<4;p++){
     const at=(p-view()+4)%4;
     const cards=(S.hands[p]||[]).slice().sort(bySuit);
@@ -756,7 +751,6 @@ function render(){
     paint(seat.querySelector('.ava'),photoOf(p),S.bots[p]?BOTFACE[p]:'🙂');
   }
 
-  // Hide center trick cards when winner popup is showing so center area stays clean
   const old=!S.trick.length&&S.last;
   const onTable=S.over?[]:(old?S.last.t:S.trick);
   for(let p=0;p<4;p++){
@@ -772,7 +766,6 @@ function render(){
     slot.classList.toggle('mindi',!!(t&&t.c.r===10));
   }
 
-  // Pile with Mindi (10) indicator inside the pile
   const heap=S.pile.length, under=Math.max(0,heap-(old?1:0));
   $('stack').innerHTML=S.over?'':Array.from({length:under},(_,i)=>'<span style="transform:rotate('+((i*47)%70-35)+'deg)"></span>').join('');
   const pileTens=[];
@@ -919,7 +912,7 @@ function openJoin(code){
   try{$('myname').value=localStorage.ds_name||'';}catch(e){}
   $('joinmsg').textContent='';
   $('back').style.display=code?'none':'';
-  $('connect').textContent=code?'टेबल पर जुड़ने की अनुमति माँगें':'प्राइवेट टेबल बनाएँ';
+  $('connect').textContent=code?'टेबल में जुड़ें':'प्राइवेट टेबल बनाएँ';
   show('join');
 }
 
@@ -1139,9 +1132,9 @@ function startGame(){
 $('ready').onclick=startGame;
 
 $('share').onclick=async()=>{
-  const url=link();
+  const url=location.origin+location.pathname+'?room='+net.code;
   try{
-    if(navigator.share) await navigator.share({title:'डबल सर',text:'डबल सर खेलने आ जाओ (Host approval के बाद प्रवेश)',url});
+    if(navigator.share) await navigator.share({url});
     else {await navigator.clipboard.writeText(url);$('lobbymsg').textContent='लिंक कॉपी हो गया';}
   }catch(e){}
 };
